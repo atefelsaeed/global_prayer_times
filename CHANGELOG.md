@@ -9,4 +9,4 @@
 - Tests moved from Miqat: regression (2027 baseline, 30 recorded cities, polar,
   seventh of the night), clock change, hour offset, Umm al-Qura Ramadan Isha.
   The Umm al-Qura website and AlAdhan checks stay in Miqat (third-party data).
-- Not published to pub.dev. No country setting is verified.
+- Example in `example/example.dart`. No country setting is verified.

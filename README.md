@@ -3,10 +3,9 @@
 Miqat's prayer-time engine, moved out of the app unchanged. It runs on top of
 [`adhan`](https://pub.dev/packages/adhan) and does not copy it.
 
-**Status:** 0.1.0, private repository, not on pub.dev (`publish_to: none`).
-Version 0.1 is an engine only: the app chooses the calculation method. It makes
-no claim about which method any country officially uses, and no country setting
-in it is verified. Licence: MIT (see `LICENSE`).
+**Status:** 0.1.0. Version 0.1 is an engine only: the app chooses the
+calculation method. It makes no claim about which method any country officially
+uses, and no country setting in it is verified. Licence: MIT (see `LICENSE`).
 
 ## What it adds to `adhan`
 
@@ -22,16 +21,34 @@ in it is verified. Licence: MIT (see `LICENSE`).
 - **Estimated flag:** `estimateFor` / `worstEstimate` say when Fajr and Isha,
   or every time, come from a rule and not the sun.
 
+## Install
+
+```sh
+dart pub add global_prayer_times adhan
+```
+
+`adhan` is added too because the settings (`CalculationMethod`, `Madhab`,
+`Coordinates`…) are its types.
+
 ## Use
 
 ```dart
+import 'package:adhan/adhan.dart';
+import 'package:global_prayer_times/global_prayer_times.dart';
+
 final params = prayerParameters(
   method: CalculationMethod.egyptian,
   madhab: Madhab.shafi,
   highLatitudeRule: HighLatitudeRule.twilight_angle,
 );
-final times = prayerTimesFor(Coordinates(30.04, 31.24), DateTime(2027, 1, 15), params);
+final cairo = Coordinates(30.04, 31.24);
+final day = DateTime(2027, 1, 15);
+final times = prayerTimesFor(cairo, day, params);   // adhan's PrayerTimes
+final estimate = estimateFor(cairo, day, params);   // none, fajrAndIsha or all
 ```
+
+A full run is in `example/example.dart`. `TimesEstimate.messageKey` returns
+Miqat's translation keys; other apps can ignore it and switch on the value.
 
 Settings (method, madhab, the user's minutes) belong to the app, which passes
 them in. Time zones stay in the app for now.

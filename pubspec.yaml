@@ -4,8 +4,12 @@ description: >-
   rules, the device clock change and the Umm al-Qura correction.
 version: 0.1.0
 repository: https://github.com/atefelsaeed/global_prayer_times
-# Not on pub.dev yet.
-publish_to: 'none'
+issue_tracker: https://github.com/atefelsaeed/global_prayer_times/issues
+topics:
+  - prayer-times
+  - islam
+  - adhan
+  - salah
 
 environment:
   sdk: '>=3.0.0 <4.0.0'
