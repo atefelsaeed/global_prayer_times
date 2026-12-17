@@ -38,6 +38,16 @@ them in. Time zones stay in the app for now.
 
 ## Tests
 
-The regression tests are still in Miqat (`test/features/prayer/`). They cover
-the whole of 2027, the reference cities, clock changes and the polar cases.
-Moving them into this repository is the next step.
+```sh
+dart test                              # all tests
+TZ=America/Los_Angeles dart test       # the clock-change test needs a zone with daylight saving
+```
+
+The regression tests replay times recorded from Miqat 1.4.2: the whole of 2027
+for Cairo, Makkah, Casablanca and Tangier, winter and summer days for 30 cities,
+the polar cases and the seventh of the night. `test/support/miqat_methods.dart`
+holds the country→method choice Miqat made, only to replay those recordings.
+
+Not here yet: the check against the official Umm al-Qura website outputs and
+the world-cities check against AlAdhan. Their data comes from third parties
+whose terms have not been reviewed, so it stays in Miqat for now.
