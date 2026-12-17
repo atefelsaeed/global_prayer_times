@@ -1,0 +1,4 @@
+analyzer:
+  exclude:
+    # Copied from another project as it is.
+    - "lib/src/third_party/**"
