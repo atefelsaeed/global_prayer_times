@@ -65,6 +65,15 @@ for Cairo, Makkah, Casablanca and Tangier, winter and summer days for 30 cities,
 the polar cases and the seventh of the night. `test/support/miqat_methods.dart`
 holds the country→method choice Miqat made, only to replay those recordings.
 
-Not here yet: the check against the official Umm al-Qura website outputs and
-the world-cities check against AlAdhan. Their data comes from third parties
-whose terms have not been reviewed, so it stays in Miqat for now.
+`test/praytimes_cross_check_test.dart` compares 42 places on 5 dates with
+praytime.js 3.2.0 (MIT), a second calculator
+(`tool/praytimes_reference/README.md`). It is a cross-check, not an official
+table. Every time agrees within 1 minute, except Asr from about 53° in
+winter: adhan computes the Asr shadow with the sun's declination at 0h UTC,
+not at noon, which moves Asr by 2 to 5 minutes there. Those gaps are
+recorded in the test, not hidden.
+
+Not here yet: the check against the official Umm al-Qura website outputs. Its
+data comes from a third party whose terms have not been reviewed, so it stays in Miqat for now. The old world-cities
+check recorded from AlAdhan is not used here: AlAdhan gives no licence for its
+outputs.

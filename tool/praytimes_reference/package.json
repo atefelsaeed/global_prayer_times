@@ -1,0 +1,8 @@
+{
+  "name": "global-prayer-times-praytimes-reference",
+  "private": true,
+  "description": "Generates test/fixtures/praytimes_reference.json with praytime.js, pinned to 3.2.0 (MIT).",
+  "type": "module",
+  "scripts": { "generate": "node generate.mjs" },
+  "dependencies": { "praytime": "3.2.0" }
+}

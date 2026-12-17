@@ -1,3 +1,6 @@
 .dart_tool/
 # A library: the app's pubspec.lock decides the versions.
 pubspec.lock
+
+# praytime.js reference generator
+tool/praytimes_reference/node_modules/
