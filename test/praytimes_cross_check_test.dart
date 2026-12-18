@@ -15,29 +15,13 @@ import 'support/miqat_methods.dart';
 /// is right. Both calculators use the same textbook formulas. It catches a
 /// broken calculation core, a wrong method value, or a wrong day.
 ///
-/// Every time must agree to within [tolerance] minutes, except the Asr gaps
-/// listed in [knownAsrGaps], which must stay exactly as recorded.
+/// Every time must agree to within [tolerance] minutes, Asr included.
+///
+/// Until 0.1.1, Asr was taken from adhan 2.0.0+1, which measures the noon
+/// shadow with the sun's declination at 0h UTC; from about 53° in winter it
+/// differed from praytime.js by 2 to 5 minutes (Reykjavik 5 on 2027-01-15).
+/// The package now measures it at noon, and those gaps are within 1 minute.
 const tolerance = 1;
-
-/// adhan 2.0.0+1 computes the Asr shadow with the sun's declination at 0h UTC
-/// (`SolarTime.afternoon` uses `_solar.declination`), not at noon. praytime.js
-/// and the NOAA formulas use the noon value. Where the sun stays low and moves
-/// slowly, as from about 53° in winter, the gap reaches 2 to 5 minutes. In
-/// September the declination falls, so the sign flips. With the declination at
-/// 0h, the NOAA formulas give the package's own times (Reykjavik 14:23Z,
-/// Oslo 12:37Z on 2027-01-15). Recorded here so a change is seen, not hidden.
-const knownAsrGaps = {
-  'Dublin 2027-01-15': 2,
-  'Dublin 2027-09-23': -2,
-  'Copenhagen 2027-03-20': 2,
-  'Stockholm 2027-01-15': 2,
-  'Oslo 2027-01-15': 2,
-  'Oslo 2027-03-20': 2,
-  'Helsinki 2027-01-15': 2,
-  'Reykjavik 2027-01-15': 5,
-  'Reykjavik 2027-03-20': 2,
-  'Reykjavik 2027-09-23': -2,
-};
 
 void main() {
   final doc = jsonDecode(
@@ -76,7 +60,6 @@ void main() {
 
   test('every time agrees with praytime.js 3.2.0', () {
     final wrong = <String>[];
-    final seenKnown = <String>{};
     for (final c in cases) {
       final date = (c['date'] as String).split('-').map(int.parse).toList();
       final country = c['country'] as String;
@@ -105,19 +88,11 @@ void main() {
         final reference =
             DateTime.parse((c['utc'][i] as String).replaceFirst('Z', ':00Z'));
         final gap = ours[i].toUtc().difference(reference).inMinutes;
-        final known = prayers[i] == 'asr' ? knownAsrGaps[key] : null;
-        if (known != null) {
-          seenKnown.add(key);
-          if (gap != known) {
-            wrong.add('$key asr: $gap minutes, recorded $known');
-          }
-        } else if (gap.abs() > tolerance) {
+        if (gap.abs() > tolerance) {
           wrong.add('$key ${prayers[i]}: $gap minutes');
         }
       }
     }
     expect(wrong, isEmpty);
-    expect(seenKnown, knownAsrGaps.keys.toSet(),
-        reason: 'every recorded gap must still exist in the fixture');
   });
 }

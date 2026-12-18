@@ -1,5 +1,18 @@
 # Changelog
 
+## Unreleased
+
+- **Asr is taken from the noon shadow.** adhan 2.0.0+1 measures the noon
+  shadow with the sun's declination at 0h UTC; the package now uses the
+  declination at solar noon. Asr moves:
+  - by 2 to 5 minutes from about 53° in winter (Reykjavik 2027-01-15: 14:23Z
+    to 14:18Z, as NOAA and praytime.js give);
+  - by **one minute on about a quarter of the days** at lower latitudes
+    (2027: Cairo 94 days, Casablanca 117, Tangier 100; Makkah none, as the
+    Umm al-Qura correction already takes Asr from the official calendar).
+  The regression fixtures were updated for Asr only; no other time moved.
+  The cross-check against praytime.js no longer lists known Asr gaps.
+
 ## 0.1.1 (2026-12-18)
 
 - `TimesEstimate.messageKey` is deprecated: it returns Miqat's translation

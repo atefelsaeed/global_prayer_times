@@ -1,5 +1,6 @@
 import 'package:adhan/adhan.dart';
 import 'package:hijri/hijri_calendar.dart';
+import 'package:global_prayer_times/src/asr_at_noon.dart';
 import 'package:global_prayer_times/src/computable_coordinates.dart';
 import 'package:global_prayer_times/src/umm_al_qura_times.dart';
 
@@ -47,6 +48,58 @@ PrayerTimes prayerTimesFor(
       place, day, _copy(dated, adjustments: _sum(own, correction)));
 }
 
+/// The library's times of [day], with Asr taken from the noon shadow.
+PrayerTimes _calculate(
+  Coordinates place,
+  DateTime day,
+  CalculationParameters params,
+) {
+  final fix = _asrFix(place, day, params);
+  if (fix == 0) return _library(place, day, params);
+  return _library(
+    place,
+    day,
+    _copy(params,
+        adjustments: _sum(params.adjustments, PrayerAdjustments(asr: fix))),
+  );
+}
+
+/// Asr has adhan's own rounding of the library's afternoon, so the
+/// correction is a whole number of minutes.
+const int _largestAsrFix = 15;
+
+/// Minutes to add to the library's Asr so it is the time the shadow reaches
+/// its Asr length, measured with the sun's declination at noon.
+///
+/// adhan 2.0.0+1 measures the noon shadow with the declination at 0h UTC.
+/// The library's own hour-angle routine is reused, through Isha with a
+/// negative angle (an altitude above the horizon after transit), so the
+/// rest of the calculation is the library's.
+int _asrFix(Coordinates place, DateTime day, CalculationParameters params) {
+  CalculationParameters probe(double ishaAngle) => CalculationParameters(
+        method: CalculationMethod.other,
+        fajrAngle: 18,
+        ishaAngle: ishaAngle,
+        ishaInterval: 0,
+        madhab: params.madhab,
+        // Keeps the library's night rules away from the afternoon.
+        highLatitudeRule: HighLatitudeRule.middle_of_the_night,
+        adjustments: PrayerAdjustments(),
+        methodAdjustments: PrayerAdjustments(),
+      );
+
+  final library = _library(place, day, probe(18));
+  final shadow = params.madhab == Madhab.hanafi ? 2 : 1;
+  final altitude = asrAltitude(
+      place.latitude, solarDeclination(library.dhuhr.toUtc()), shadow);
+  final noon = _library(place, day, probe(-altitude)).isha;
+  if (!noon.isAfter(library.dhuhr) || !noon.isBefore(library.maghrib)) {
+    return 0;
+  }
+  final fix = noon.difference(library.asr).inMinutes;
+  return fix.abs() > _largestAsrFix ? 0 : fix;
+}
+
 /// The library's times of [day].
 ///
 /// The library rounds each time in the device's local time. On the night the
@@ -54,7 +107,7 @@ PrayerTimes prayerTimesFor(
 /// pass comes out an hour early, which a city chosen abroad can easily hit.
 /// Around that night the day is calculated two weeks away from the change and
 /// brought back, which gives the same instants. Those times are in UTC.
-PrayerTimes _calculate(
+PrayerTimes _library(
   Coordinates place,
   DateTime day,
   CalculationParameters params,

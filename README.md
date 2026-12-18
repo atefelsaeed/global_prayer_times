@@ -68,10 +68,13 @@ holds the country→method choice Miqat made, only to replay those recordings.
 `test/praytimes_cross_check_test.dart` compares 42 places on 5 dates with
 praytime.js 3.2.0 (MIT), a second calculator
 (`tool/praytimes_reference/README.md`). It is a cross-check, not an official
-table. Every time agrees within 1 minute, except Asr from about 53° in
-winter: adhan computes the Asr shadow with the sun's declination at 0h UTC,
-not at noon, which moves Asr by 2 to 5 minutes there. Those gaps are
-recorded in the test, not hidden.
+table. Every time agrees within 1 minute, Asr included.
+
+Asr is not adhan's own: adhan 2.0.0+1 measures the noon shadow with the sun's
+declination at 0h UTC, which moved Asr by 2 to 5 minutes from about 53° in
+winter. The package measures it with the declination at noon
+(`lib/src/asr_at_noon.dart`) and reuses adhan's own routine for the time.
+At lower latitudes this moves Asr by at most a minute, on some days.
 
 Not here yet: the check against the official Umm al-Qura website outputs. Its
 data comes from a third party whose terms have not been reviewed, so it stays in Miqat for now. The old world-cities
