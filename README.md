@@ -47,8 +47,8 @@ final times = prayerTimesFor(cairo, day, params);   // adhan's PrayerTimes
 final estimate = estimateFor(cairo, day, params);   // none, fajrAndIsha or all
 ```
 
-A full run is in `example/example.dart`. `TimesEstimate.messageKey` returns
-Miqat's translation keys; other apps can ignore it and switch on the value.
+A full run is in `example/example.dart`. Switch on the `TimesEstimate` value to
+tell the user; `messageKey` (Miqat's translation keys) is deprecated.
 
 Settings (method, madhab, the user's minutes) belong to the app, which passes
 them in. Time zones stay in the app for now.

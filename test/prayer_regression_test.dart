@@ -59,7 +59,8 @@ void main() {
   group('the seventh of the night', () {
     test('leaves places below 48 degrees alone', () {
       for (final place in [_cairo, _istanbul]) {
-        expect([for (final day in _year2027) _on(place, day, 'eg', seventh: true)],
+        expect(
+            [for (final day in _year2027) _on(place, day, 'eg', seventh: true)],
             [for (final day in _year2027) _on(place, day, 'eg')]);
       }
     });
@@ -77,8 +78,8 @@ void main() {
 
   test('methods with a fixed Isha interval work with the angle rule', () {
     for (final country in ['sa', 'qa']) {
-      expect(() => _on(_london, DateTime(2027, 6, 21), country),
-          returnsNormally);
+      expect(
+          () => _on(_london, DateTime(2027, 6, 21), country), returnsNormally);
     }
   });
 
@@ -107,8 +108,8 @@ void main() {
 
     test('the times are those of latitude 45 on the same longitude', () {
       for (final place in [_tromso, longyearbyen, south]) {
-        final reference = Coordinates(
-            place.latitude.isNegative ? -45 : 45, place.longitude);
+        final reference =
+            Coordinates(place.latitude.isNegative ? -45 : 45, place.longitude);
         for (final day in _year2027) {
           expect(_on(place, day, 'no'), _on(reference, day, 'no'),
               reason: '$day');
@@ -146,8 +147,8 @@ void main() {
         final days = [for (final day in _year2027) _on(place, day, 'no')];
         for (var d = 1; d < days.length; d++) {
           for (var i = 0; i < 6; i++) {
-            final step = days[d][i].difference(days[d - 1][i]) -
-                const Duration(days: 1);
+            final step =
+                days[d][i].difference(days[d - 1][i]) - const Duration(days: 1);
             expect(step.inMinutes.abs(), lessThan(10),
                 reason: '${place.latitude} ${_year2027[d]} #$i');
           }

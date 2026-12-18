@@ -38,8 +38,8 @@ void main() {
     for (var shift = -2; shift <= 2; shift++) {
       final day = DateTime(night.year, night.month, night.day + shift);
       List<DateTime> at(int longitude) {
-        final t = prayerTimesFor(
-            Coordinates(30, longitude.toDouble()), day, params);
+        final t =
+            prayerTimesFor(Coordinates(30, longitude.toDouble()), day, params);
         return [t.fajr, t.sunrise, t.dhuhr, t.asr, t.maghrib, t.isha];
       }
 

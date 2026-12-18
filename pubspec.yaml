@@ -2,7 +2,7 @@ name: global_prayer_times
 description: >-
   Prayer times on top of the adhan library, with the polar and high latitude
   rules, the device clock change and the Umm al-Qura correction.
-version: 0.1.0
+version: 0.1.1
 repository: https://github.com/atefelsaeed/global_prayer_times
 issue_tracker: https://github.com/atefelsaeed/global_prayer_times/issues
 topics:

@@ -1,5 +1,6 @@
 import 'package:adhan/adhan.dart';
-import 'package:global_prayer_times/src/third_party/umm_al_qura/umm_al_qura.dart' as official;
+import 'package:global_prayer_times/src/third_party/umm_al_qura/umm_al_qura.dart'
+    as official;
 
 /// Saudi Arabia keeps one clock, three hours ahead of UTC.
 const int _saudiOffset = 3;

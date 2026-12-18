@@ -42,8 +42,7 @@ PrayerTimes prayerTimesFor(
       ishaInterval: inRamadan ? _ummAlQuraRamadanIsha : null,
       adjustments: PrayerAdjustments());
   final base = _calculate(place, day, dated);
-  final correction =
-      ummAlQuraCorrection(base, place, day, ramadan: inRamadan);
+  final correction = ummAlQuraCorrection(base, place, day, ramadan: inRamadan);
   return _calculate(
       place, day, _copy(dated, adjustments: _sum(own, correction)));
 }
