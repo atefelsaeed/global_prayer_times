@@ -1,6 +1,9 @@
 # Changelog
 
-## Unreleased
+## 0.2.0 (unreleased)
+
+- **Breaking:** `TimesEstimate.messageKey` is removed (deprecated in 0.1.1).
+  Switch on the `TimesEstimate` value.
 
 - **Asr is taken from the noon shadow.** adhan 2.0.0+1 measures the noon
   shadow with the sun's declination at 0h UTC; the package now uses the

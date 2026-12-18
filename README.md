@@ -3,7 +3,7 @@
 Miqat's prayer-time engine, moved out of the app unchanged. It runs on top of
 [`adhan`](https://pub.dev/packages/adhan) and does not copy it.
 
-**Status:** 0.1.1. Version 0.1 is an engine only: the app chooses the
+**Status:** 0.2.0. Version 0.2 is an engine only: the app chooses the
 calculation method. It makes no claim about which method any country officially
 uses, and no country setting in it is verified. Licence: MIT (see `LICENSE`).
 
@@ -48,7 +48,7 @@ final estimate = estimateFor(cairo, day, params);   // none, fajrAndIsha or all
 ```
 
 A full run is in `example/example.dart`. Switch on the `TimesEstimate` value to
-tell the user; `messageKey` (Miqat's translation keys) is deprecated.
+tell the user.
 
 Settings (method, madhab, the user's minutes) belong to the app, which passes
 them in. Time zones stay in the app for now.
