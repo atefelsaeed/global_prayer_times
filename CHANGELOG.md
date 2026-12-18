@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.1 (unreleased)
+## 0.1.1 (2026-12-18)
 
 - `TimesEstimate.messageKey` is deprecated: it returns Miqat's translation
   keys. Switch on the `TimesEstimate` value instead. It goes in 0.2.0.

@@ -3,7 +3,7 @@
 Miqat's prayer-time engine, moved out of the app unchanged. It runs on top of
 [`adhan`](https://pub.dev/packages/adhan) and does not copy it.
 
-**Status:** 0.1.0. Version 0.1 is an engine only: the app chooses the
+**Status:** 0.1.1. Version 0.1 is an engine only: the app chooses the
 calculation method. It makes no claim about which method any country officially
 uses, and no country setting in it is verified. Licence: MIT (see `LICENSE`).
 
