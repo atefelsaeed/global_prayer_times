@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.0 (unreleased)
+## 0.2.0 (2026-12-19)
 
 - **Breaking:** `TimesEstimate.messageKey` is removed (deprecated in 0.1.1).
   Switch on the `TimesEstimate` value.
